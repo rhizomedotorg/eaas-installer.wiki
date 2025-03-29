@@ -22,7 +22,7 @@ The following instructions are based on the results of an [EaaS install workshop
   - the machine needs a public IP address, and
   - the machine needs a DNS name assigned to the public IP address. (Usual precautions apply: wait some minutes for the DNS information to distribute on the network before using the DNS name to access the machine in any way, otherwise a "name not assigned" DNS reply might be cached for an even longer time somewhere in the resolving chain.)
 
-## Installation process
+## Installation preparation
 
 1. Install `git`:
    ```bash
@@ -99,3 +99,35 @@ By default this variable is unset and the EaaS deployment won't use password pro
 
 Example: `setup_keycloak=1`
 
+### default variables
+
+Variables `LC_ALL=C.UTF-8` and  `show_summary=1` should always be set like this, different configurations would make little sense.
+
+
+## Running installation
+
+The installation is started by stating variables and running `/eaas-installer/scripts/install-test-server.py` in one go.
+
+### A system just running on localhost
+
+```bash
+LC_ALL=C.UTF-8 show_summary=1 /eaas-installer/scripts/install-test-server.py
+```
+
+Access completed deployment at <http://localhost/> from the same computer.
+
+### On a local network, with password protection
+
+```bash
+domain=bergell setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
+```
+
+Access completed deployment at <http://bergell/> from any computer in the same network.
+
+### On the public web, with HTTPS and password protection
+
+```bash
+domain=eaas.institution.org https=1 acmesh=1 setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
+```
+
+Access completed deployment at <https://eaas.instituion.org/>
