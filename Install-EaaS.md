@@ -39,3 +39,63 @@ The following instructions are based on the results of an [EaaS install workshop
    git clone --recursive https://github.com/rhizomedotorg/eaas-installer
    ```
 
+4. :warning: If you're on Ubuntu 24.04, you need to edit the file `/eaas-installer/eaas/ansible/roles/eaas-docker/tasks/main.yaml`:
+   ```bash
+   nano /eaas-installer/eaas/ansible/roles/eaas-docker/tasks/main.yaml
+   ```
+   Remove the final list item (you can press `Ctrl`+`K` in nano to delete lines):
+   ```yaml
+   - name: install python bindings
+     become: yes
+     when: "unsupported_os is undefined"
+     pip:
+       name:
+       - requests<2.29
+       - urllib3<2
+       - docker
+       state: present
+   ```
+
+The final installation command is configured with 4 variables:
+
+### `domain`
+
+#### No network access 
+If unset, it will be assumed that the EaaS service can needs to be accessible via `http://localhost`. It won't be accessible from another host or another network.
+
+#### Access on local network
+The variable can be set to a local network name, so that EaaS is accessible within a local network. A machine's local network name is typically identical with its host name. The host name is typically included in the command prompt, but is also stored in `/etc/hostname`:
+```bash
+despens@flake:~$ cat /etc/hostname
+flake
+```
+
+Example: `domain=flake`
+
+#### Global network access
+If the EaaS host is globally accessible on the web, set the variable to the domain name. A public DNS record needs to point to your host for this to work.
+
+Example: `domain=eaas.despens.digital`
+
+### `https`
+
+By default this variable is unset, and the EaaS deployment will be accessible via unencrypted HTTP. Set to `1` if you want the EaaS deployment use the HTTPS protocol.
+
+The HTTPS protocol requires an SSL certificate.
+
+This option is not required when exposing EaaS on `localhost` only, and difficult to set up when using a local network name. Only use this option when you set the `domain` variable to a global network access and a public DNS record points to the host's IP address. In this case, set the variable `acmesh` (see below) to fetch a SSL certificate from Let's Encrypt.
+
+Example: `https=1`
+
+### `acmesh`
+
+By default this variable is unset and the EaaS deployment won't try to acquire a SSL certificate to support the HTTPS protocol. Set to `1` if you want to request a SSL certificate from Let's Encrypt. Only use this option together with a globally accessible DNS name set in `domain`, a DNS record pointing to the host's IP address, and the `https` variable set to `1`.
+
+Example: `acmesh=1`
+
+### `setup_keycloak`
+
+By default this variable is unset and the EaaS deployment won't use password protection. If set to `1`, keycloak password protection will be installed. Note that when the EaaS deployment doesn't support HTTPS, passwords might be intercepted on the network. It is highly recommended to activate keycloak for EaaS deployments accessible on the public web.
+
+Example: `setup_keycloak=1`
+
