@@ -1,5 +1,7 @@
 The following instructions are based on the results of an [EaaS install workshop](https://notepad.rhizome.org/eaas-install-party).
 
+Installations were successfully completed on systems running Ubuntu 22.04 (including WSL) and Ubuntu 24.04. 
+
 ## Pre-requisites
 
 - This process has been tested on Ubuntu 22.04 and 24.04, including their WSL versions.
