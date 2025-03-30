@@ -39,7 +39,7 @@ The following instructions are based on the results of an [EaaS install workshop
    git clone --recursive https://github.com/rhizomedotorg/eaas-installer
    ```
 
-4. :warning: If you're on Ubuntu 24.04, you need to edit the file `/eaas-installer/eaas/ansible/roles/eaas-docker/tasks/main.yaml`:
+4. ⚠️ If you're on Ubuntu 24.04, you need to edit the file `/eaas-installer/eaas/ansible/roles/eaas-docker/tasks/main.yaml`:
    ```bash
    nano /eaas-installer/eaas/ansible/roles/eaas-docker/tasks/main.yaml
    ```
@@ -119,10 +119,10 @@ Access completed deployment at <http://localhost/> from the same computer.
 ### On a local network, with password protection
 
 ```bash
-domain=bergell setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
+domain=mycomputer setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
 ```
 
-Access completed deployment at <http://bergell/> from any computer in the same network.
+Access completed deployment at <http://mycomputer/> from any computer in the same network.
 
 ### On the public web, with HTTPS and password protection
 
@@ -131,3 +131,35 @@ domain=eaas.institution.org https=1 acmesh=1 setup_keycloak=1 LC_ALL=C.UTF-8 sho
 ```
 
 Access completed deployment at <https://eaas.instituion.org/>
+
+## After installing
+
+### Files and services
+
+EaaS files are stored in the directory `/eaas-home`.
+
+EaaS is available as a systemd service, and can be started, stopped, and examined via regular systemd commands:
+
+```bash
+sudo systemctl start eaas
+sudo systemctl stop eaas
+sudo systemctl status eaas
+sudo journalctl -u eaas
+```
+
+(Sometimes the `journalctl` command won't work on Digital Ocean VMs, see [workaround](https://serverfault.com/questions/1058259/journalctl-stops-working-randomly-after-boot-on-digitalocean-droplet).)
+
+Java logs are written to `/eaas-home/log/server/server.log`.
+
+### Configuration
+
+#### keycloak
+
+If you installed the password gateway keycloak, set up user credentials by visiting `http://localhost/auth` if you did not specify the domain variable, or `http://<yourdomain>/auth` if you specified a domain. The initial login: user `superadmin`, password `superadmin`.
+
+You can change the password for the "regular" user `admin`, and most importantly, for `superadmin` here.
+
+#### Installing emulators
+
+Visit https://beta.emulation-archive.org/ for a list of available emulators. Every emulator lists an **EaaS emulator image (for "Import Emulator")**, in the form of a container registry address, for instance `registry.gitlab.com/emulation-as-a-service/emulators/fs-uae-eaas`. This string can be used to install an emulator in the EaaS deployment.
+
