@@ -205,7 +205,7 @@ Check the IP of the container/VM (enp5s0) on the host:
 ```bash
 incus list
 ```
-The IP-address(enp5s0) of the eaas-lan container is: 10.44.43.142 (example)
+The IP-address(enp5s0) of the eaas-lan container is: 12.44.47.142 (example)
 
 Enter the container with:
 ```bash
@@ -213,7 +213,7 @@ incus exec eaas-lan bash
 ```
 Then type and replace the IP-address with the IP-address of your VM before you run the command.:
 ```bash
-domain=10.44.43.142 setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
+domain=12.44.47.142 setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
 ```
 After installation, leave the container, for instance with ctl. d
 
