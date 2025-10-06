@@ -230,7 +230,7 @@ In addition, on the client computer (the computer with the web browser), open-ss
 
 1. Install Tailscale on the host computer (Linux) of the eaas-lan VM. Follow these [installation instructions](https://tailscale.com/kb/1031/install-linux) depending on the Linux OS you use for the host.
 2. Install Tailscale on the access computer you want to access the eaas-lan VM from. For example, [install Tailscale on a MacBook](https://tailscale.com/kb/1016/install-mac).
-3. If not already installed on both computers: Install open-ssh on Linux host and client (for instance Macbook).
+3. If not already installed on both computers: Install open-ssh on Linux host and client (for instance Macbook) and configure it.
 4. Make sure Tailscale is switched on on both computers. On Linux computer check with `tailscale status`. On the MacBook, switch Tailscale on in the toolbar on the top right corner. Both devices have now a Tailscale-IP-address. The IP-address of the Linux host computer can be checked as follows:
 ```bash
 tailscale ip -4
