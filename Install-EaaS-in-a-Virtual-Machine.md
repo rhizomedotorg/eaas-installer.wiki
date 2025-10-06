@@ -234,12 +234,13 @@ In addition, on the client computer (the computer with the web browser), open-ss
 ```bash
 tailscale ip -4
 ```
---> Tailscale-IP-address of host computer
+--> Output: Tailscale-IP-address of host computer
 
 4. Create a SOCKS-Proxy on the MacBook
 ```bash
 ssh -D 1080 username@"Tailscale-IP-address of host computer"
 ```
--D means dynamic port forwarding
+-D means dynamic port forwarding. 
+1080 is the local port for a SOCKS proxy. 
+username is the user name you use to login in your host computer of the VM.  
 
-1080 is the local port for a SOCKS proxy
