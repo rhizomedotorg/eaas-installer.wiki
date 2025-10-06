@@ -231,13 +231,14 @@ In addition, on the client computer (the computer with the web browser), open-ss
 1. Install Tailscale on the host computer (Linux) of the eaas-lan VM. Follow these [installation instructions](https://tailscale.com/kb/1031/install-linux) depending on the Linux OS you use for the host.
 2. Install Tailscale on the access computer you want to access the eaas-lan VM from. For example, [install Tailscale on a MacBook](https://tailscale.com/kb/1016/install-mac).
 3. If not already installed on both computers: Install open-ssh on Linux host and client (for instance Macbook) and configure it.
-4. Make sure Tailscale is switched on on both computers. On Linux computer check with `tailscale status`. On the MacBook, switch Tailscale on in the toolbar on the top right corner. Both devices have now a Tailscale-IP-address. The IP-address of the Linux host computer can be checked as follows:
+4. Configure the Web browser on your client machine. For instance on Firefox: Go to Settings --> Network Settings--> Use system proxy settings. It will then use the settings of your MacOS.
+5. Make sure Tailscale is switched on on both computers. On Linux computer check with `tailscale status`. On the MacBook, switch Tailscale on in the toolbar on the top right corner. Both devices have now a Tailscale-IP-address. The IP-address of the Linux host computer can be checked as follows:
 ```bash
 tailscale ip -4
 ```
 --> Output: Tailscale-IP-address of host computer
 
-5. Create a SOCKS-Proxy on the MacBook
+6. Create a SOCKS-Proxy on the MacBook and enter the Tailscale-IP-address of the host computer
 ```bash
 ssh -D 1080 username@"Tailscale-IP-address of host computer"
 ```
@@ -245,7 +246,6 @@ ssh -D 1080 username@"Tailscale-IP-address of host computer"
 1080 is the local port for a SOCKS proxy.    
 username is the user name you use to login in your host computer of the VM.    
 
-6. Configure the Web browser on your client machine. For instance on Firefox: Go to Settings --> Network Settings--> Use system proxy settings. It will then use the settings of your MacOS.
 7. Go to the settings of the MacOS and search for "proxies". Switch on SOCKS-Proxy. Server is: 127.0.0.1, Port is 1080.
 
 
@@ -257,4 +257,4 @@ exit
 ```
 In the MacOS Settings, switch off the SOCKS-Proxy.
 
-The Tailscale-IP is permanent. Hence, once you have installed and configured Tailscale, Open-ssh and the Web browser, you only have to do steps 7 and 8 if you want to access your EaaS-VM.
+The Tailscale-IP is permanent. Hence, once you have installed and configured Tailscale, Open-ssh and the Web browser, you only have to do steps 5 to 7 if you want to access your EaaS-VM.
