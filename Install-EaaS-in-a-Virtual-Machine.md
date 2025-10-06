@@ -109,7 +109,7 @@ Hence, the command to create a VM with an Ubuntu Noble installation is:
 ```shell
 incus launch images:ubuntu/noble/amd64 eaas-lan --vm --profile eaas-lan
 ```
-The VM is called "eaas-lan" in this example. The incus profile "eaas-lan" created further up is applied. The flag --vm is important. If the flag --vm is missing a container instead of a virtual machine is created. However, incus containers cannot do nested virtualisation, yet. In other words, EaaS does not work in a container.
+The VM is called "eaas-lan" in this example. It runs Ubuntu Noble (24.04), nothing else. The incus profile "eaas-lan" created further up is applied. The flag --vm is important. If the flag --vm is missing a container instead of a virtual machine is created. However, incus containers cannot do nested virtualisation, yet. In other words, EaaS does not work in a container.
 
 # Handling Incus VMs
 You might want to save the VM no: --> make a snapshot of the VM.
