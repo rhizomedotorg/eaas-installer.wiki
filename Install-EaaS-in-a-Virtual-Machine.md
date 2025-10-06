@@ -201,7 +201,7 @@ after_patch is the snapshot name.
 Now you can follow the instructions for "[On a local network, with password protection](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS#on-a-local-network-with-password-protection)". The installation “A system just running on localhost” does not work for VMs, as you will not be able to access the EaaS from the browser later.
 
 
-Check the IP of the container/VM (enp5s0) on the host:
+Check the **IP of the container/VM** (enp5s0) on the host:
 ```bash
 incus list
 ```
