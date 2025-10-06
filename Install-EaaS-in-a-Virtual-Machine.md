@@ -256,3 +256,5 @@ username is the user name you use to login in your host computer of the VM.
 exit
 ```
 In the MacOS Settings, switch off the SOCKS-Proxy.
+
+The Tailscale-IP is permanent. Hence, once you have installed and configured Tailscale, Open-ssh and the Web browser, you only have to do steps 7 and 8 if you want to access your EaaS-VM.
