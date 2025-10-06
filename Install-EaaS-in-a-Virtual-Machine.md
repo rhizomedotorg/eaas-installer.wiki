@@ -139,5 +139,22 @@ If the VM is already running and you want to restart it type:
 incus restart eaas-lan
 ```
 # Installation of EaaS on the Incus-VM
+You created a VM with the Guest OS Ubuntu 24.04 (see section [above](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS-in-a-Virtual-Machine#create-the-vm)).
+
+Check that the VM is assigned an iP address (both IP4 and IP6). For instance, type: 
+```shell
+incus list
+```
+This lists all the incus containers and VMs and shows their assigned IP addresses.
+
+To be able to install something on the "eaas-lan" VM, you have to enter it:
+```shell
+incus exec eaas-lan bash
+```
+You are within the container, and you are root (user root).
+
+
+Now we follow the basic EaaS installation instructions (Step:[installation preparation](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS#installation-preparation)):
+
 
 
