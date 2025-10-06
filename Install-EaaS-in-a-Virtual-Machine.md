@@ -226,7 +226,7 @@ You can change the password for the "regular" user `admin`, and most importantly
 
 # Access EaaS from the Web browser of any computer (outside the local network)
 If you want to access the eaas-lan VM from outside the local network, you have to create a VPN. You can do this by installing Tailscale.
-In addition, on the client computer (the computer with the web browser), open-ssh with SOCKS proxy has to be used on the client computer (the access computer with the web browser).
+In addition, open-ssh with SOCKS proxy has to be used on the client computer (the access computer with the web browser).
 
 1. Install Tailscale on the host computer (Linux) of the eaas-lan VM. Follow these [installation instructions](https://tailscale.com/kb/1031/install-linux) depending on the Linux OS you use for the host.
 2. Install Tailscale on the access computer you want to access the eaas-lan VM from. For example, [install Tailscale on a MacBook](https://tailscale.com/kb/1016/install-mac).
