@@ -21,10 +21,11 @@ These instructions show how to configure the Bridge Ethernet, because a bridge p
 The bridge does not need to be installed separately — it is part of the standard network tools and was only configured via Netplan. With a bridge networking setup, you do not need to configure static IPs for containers and VMs. The bridge does this automatically together with DHCP.
 
 Create a configuration file:
-  sudo nano /etc/netplan/01-bridge.yaml
-
+```shell
+sudo nano /etc/netplan/01-bridge.yaml
+```
 Add the following content to the configuration file:
-  
+```shell
   network: 
     version: 2 
     renderer: networkd 
@@ -40,3 +41,7 @@ Add the following content to the configuration file:
         parameters: 
           stp: false 
           forward-delay: 0
+```
+
+save the file /etc/netplan/01-bridge.yaml 
+
