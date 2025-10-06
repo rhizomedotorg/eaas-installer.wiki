@@ -235,6 +235,7 @@ In addition, on the client computer (the computer with the web browser), open-ss
 tailscale ip -4
 ```
 --> Tailscale-IP-address of host computer
+
 4. Create a SOCKS-Proxy on the MacBook
 ```bash
 ssh -D 1080 username@"Tailscale-IP-address of host computer"
