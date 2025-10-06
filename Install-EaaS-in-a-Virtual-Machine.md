@@ -165,7 +165,7 @@ If you are not root, type:
 ```shell
 sudo -i
 ```
-Switch ot the system's root direcotry and clone the installer git repository:
+Switch to the system's root directory and clone the installer git repository:
 ```shell
 cd /
 git clone --recursive https://github.com/rhizomedotorg/eaas-installer
@@ -174,7 +174,7 @@ As you are on Ubuntu 24.04, you need to edit the `/eaas-installer/eaas/ansible/r
    ```bash
    nano /eaas-installer/eaas/ansible/roles/eaas-docker/tasks/main.yaml
    ```
-   Remove the final list item (you can press `Ctrl`+`K` in nano to delete lines):
+   Remove the following final list item (you can press `Ctrl`+`K` in nano to delete lines):
    ```yaml
    - name: install python bindings
      become: yes
@@ -186,3 +186,10 @@ As you are on Ubuntu 24.04, you need to edit the `/eaas-installer/eaas/ansible/r
        - docker
        state: present
    ```
+After edit (or patching), make a snapshot of the "eaas-lan" VM:
+```bash
+incus snapshot create eaas-lan after_patch
+```
+after_patch is the snapshot name.
+
+Now you can follow the instructions for "[On a local network, with password protection](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS#on-a-local-network-with-password-protection)":
