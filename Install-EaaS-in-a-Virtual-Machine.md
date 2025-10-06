@@ -220,7 +220,7 @@ After installation, leave the container, for instance with ctl. d
 # Access EaaS from the Web browser of a computer in the local network
 
 Open the web browser on the host computer or any other computer in the same local network and enter the IP-address of the VM in the URL-field.
-If you installed the password gateway keycloak, set up user credentials by visiting `http://localhost/auth` if you did not specify the domain variable, or `http://<yourdomain>/auth` if you specified a domain. The initial login: user `superadmin`, password `superadmin`.
+If you installed the password gateway keycloak, set up user credentials by visiting `http://<yourIP>/auth`. The initial login is: user `superadmin`, password `superadmin`.
 
 You can change the password for the "regular" user `admin`, and most importantly, for `superadmin` here.
 
@@ -228,8 +228,9 @@ You can change the password for the "regular" user `admin`, and most importantly
 If you want to access the eaas-lan VM from outside the local network, you have to create a VPN. You can do this by installing tailscale.
 In addition, on the client computer (the computer with the web browser), open-ssh with SOCKS proxy has to be used.
 
---> Install tailscale on the host computer of the eaas-lan VM.
---> Install tailscale on the access computer you want to access the eaas-lan VM from. For example from a MacBook.
+1. Install tailscale on the host computer (Linux) of the eaas-lan VM. Follow these [installation instructions](https://tailscale.com/kb/1031/install-linux).
+2. Install tailscale on the access computer you want to access the eaas-lan VM from. For example, [install tailscale on a MacBook](https://tailscale.com/kb/1016/install-mac).
+
 
 
 
