@@ -111,3 +111,33 @@ incus launch images:ubuntu/noble/amd64 eaas-lan --vm --profile eaas-lan
 ```
 The VM is called "eaas-lan" in this example. The incus profile "eaas-lan" created further up is applied. The flag --vm is important. If the flag --vm is missing a container instead of a virtual machine is created. However, incus containers cannot do nested virtualisation, yet. In other words, EaaS does not work in a container.
 
+# Handling Incus VMs
+You might want to save the VM no: --> make a snapshot of the VM.
+```shell
+incus snapshot create eaas-lan snapshotname
+```
+"eaas-lan" is the name of the VM, "snapshotname" is the name of the snapshot.
+
+To list all snapshots of the "eaas-lan" VM, type:
+```shell
+incus info eaas-lan
+```
+To restore a snapshot of the "eaas-lan" VM, type:
+```shell
+incus snapshot restore eaas-lan snapshotname
+```
+To stop the VM "eaas-lan" type:
+```shell
+incus stop eaas-lan
+```
+To start the VM "eaas-lan" type:
+```shell
+incus start eaas-lan
+```
+If the VM is already running and you want to restart it type:
+```shell
+incus restart eaas-lan
+```
+# Installation of EaaS on the Incus-VM
+
+
