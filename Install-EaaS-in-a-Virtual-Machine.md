@@ -223,3 +223,5 @@ Open the web browser on the host and enter the IP-address of the VM in the URL-f
 If you installed the password gateway keycloak, set up user credentials by visiting `http://localhost/auth` if you did not specify the domain variable, or `http://<yourdomain>/auth` if you specified a domain. The initial login: user `superadmin`, password `superadmin`.
 
 You can change the password for the "regular" user `admin`, and most importantly, for `superadmin` here.
+
+The VM is also accessible from other computers in the same local network in the same way described above. If you want it to be accessible from outside of the local network, you have to create a VPN. You can do this by installing tailscale.
