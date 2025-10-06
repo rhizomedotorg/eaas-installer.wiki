@@ -90,4 +90,24 @@ To test the profile type:
 incus profile list
 incus profile show eaas-lan
 ```
+# Create the VM
+
+The basic command to create an Incus VM is:
+```shell
+incus launch [<remote>:]<image> [<remote>:][<name>] [flags]
+```
+But first, you need to look for Ubuntu 24.02 images in the [Incus image repository](https://images.linuxcontainers.org/). Ubuntu 24.02 corresponds to Ubuntu Noble.
+```shell
+incus remote list 
+```
+As the list is very long, grab the OS you need:
+```shell
+incus image list images: | grep ubuntu/noble
+```
+
+Hence, the command to create a VM with an Ubuntu Noble installation is:
+```shell
+incus launch images:ubuntu/noble/amd64 eaas-lan --vm --profile eaas-lan
+```
+The VM is called "eaas-lan" in this example. The incus profile "eaas-lan" created further up is applied. The flag --vm is important. If the flag --vm is missing a container instead of a virtual machine is created. However, incus containers cannot do nested virtualisation, yet. In other words, EaaS does not work in a container.
 
