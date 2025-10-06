@@ -240,7 +240,7 @@ tailscale ip -4
 ```bash
 ssh -D 1080 username@"Tailscale-IP-address of host computer"
 ```
--D means dynamic port forwarding. 
-1080 is the local port for a SOCKS proxy. 
-username is the user name you use to login in your host computer of the VM.  
+-D means dynamic port forwarding.    
+1080 is the local port for a SOCKS proxy.    
+username is the user name you use to login in your host computer of the VM.    
 
