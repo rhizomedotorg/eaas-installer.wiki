@@ -235,7 +235,7 @@ In addition, **open-ssh** with **SOCKS proxy** has to be used on the client comp
 ```bash
 tailscale ip -4
 ```
---> Output: Tailscale-IP-address of host computer
+--> Output: **Tailscale-IP-address of host computer**
 
 6. Create a SOCKS-Proxy on the MacBook and enter the Tailscale-IP-address of the host computer
 ```bash
