@@ -11,3 +11,32 @@ See [Prerequisites](https://github.com/rhizomedotorg/eaas-installer/wiki/Install
 
 These instructions are made for an [Incus](https://linuxcontainers.org/incus/) Virtual Machine. Incus is a container and VM management system for Linux. A very similar system is [LXD](https://canonical.com/lxd). While the instructions are written for Incus, it would be easy to adapt them for LXD.
 
+# Network Configuration
+There are three network configurations possible:
+* WiFi - for mobility
+* Simple Ethernet - for basic wired internet
+* Bridge Ethernet - for containers / VMs
+
+These instructions show how to configure the Bridge Ethernet, because a bridge provides a VM with its own IP-address. This makes the containers/VMS accessible via the local network.
+The bridge does not need to be installed separately — it is part of the standard network tools and was only configured via Netplan. With a bridge networking setup, you do not need to configure static IPs for containers and VMs. The bridge does this automatically together with DHCP.
+
+Create a configuration file:
+  sudo nano /etc/netplan/01-bridge.yaml
+
+Add the following content to the configuration file:
+  
+network: 
+  version: 2 
+  renderer: networkd 
+ethernets: 
+  eno1: 
+    dhcp4: no 
+    dhcp6: no 
+  bridges: 
+    br0: 
+      interfaces: [eno1] 
+      dhcp4: yes 
+      dhcp6: yes 
+      parameters: 
+        stp: false 
+        forward-delay: 0
