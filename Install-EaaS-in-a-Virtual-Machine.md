@@ -138,6 +138,12 @@ If the VM is already running and you want to restart it type:
 ```shell
 incus restart eaas-lan
 ```
+To enter the "eaas-lan" VM, type:
+```shell
+incus exec eaas-lan bash
+```
+To leave a VM type  "Ctl. d"
+
 # Installation of EaaS on the Incus-VM
 You created a VM with the Guest OS Ubuntu 24.04 (see section [above](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS-in-a-Virtual-Machine#create-the-vm)).
 
@@ -192,4 +198,28 @@ incus snapshot create eaas-lan after_patch
 ```
 after_patch is the snapshot name.
 
-Now you can follow the instructions for "[On a local network, with password protection](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS#on-a-local-network-with-password-protection)":
+Now you can follow the instructions for "[On a local network, with password protection](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS#on-a-local-network-with-password-protection)". The installation “A system just running on localhost” does not work for VMs, as you will not be able to access the EaaS from the browser later.
+
+
+Check the IP of the container/VM (enp5s0) on the host:
+```bash
+incus list
+```
+The IP-address(enp5s0) of the eaas-lan container is: 10.44.43.142 (example)
+
+Enter the container with:
+```bash
+incus exec eaas-lan bash
+```
+Then type and replace the IP-address with the IP-address of your VM before you run the command.:
+```bash
+domain=10.44.43.142 setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
+```
+After installation, leave the container, for instance with ctl. d
+
+# Access the VM from the Web browser of the host computer
+
+Open the web browser on the host and enter the IP-address of the VM in the URL-field.
+If you installed the password gateway keycloak, set up user credentials by visiting `http://localhost/auth` if you did not specify the domain variable, or `http://<yourdomain>/auth` if you specified a domain. The initial login: user `superadmin`, password `superadmin`.
+
+You can change the password for the "regular" user `admin`, and most importantly, for `superadmin` here.
