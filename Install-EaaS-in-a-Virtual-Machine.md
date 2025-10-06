@@ -234,7 +234,11 @@ In addition, on the client computer (the computer with the web browser), open-ss
 ```bash
 tailscale ip -4
 ```
-4. Create an ssh-tunnel
+--> Tailscale-IP-address of host computer
+4. Create a SOCKS-Proxy on the MacBook
+```bash
+ssh -D 1080 username@"Tailscale-IP-address of host computer"
+```
+-D means dynamic port forwarding
 
-
-
+1080 is the local port for a SOCKS proxy
