@@ -11,6 +11,8 @@ See [Prerequisites](https://github.com/rhizomedotorg/eaas-installer/wiki/Install
 
 These instructions are made for an [Incus](https://linuxcontainers.org/incus/) Virtual Machine. Incus is a container and VM management system for Linux. A very similar system is [LXD](https://canonical.com/lxd). While the instructions are written for Incus, it would be easy to adapt them for LXD.
 
+To install Incus, follow [these instructions](https://linuxcontainers.org/incus/docs/main/installing/). Keep in mind that the EaaS-VM requires quite a lot of space on the hard drive as it will host numerous emulations.
+
 # Network Configuration
 There are three network configurations possible:
 * WiFi - for mobility
@@ -43,5 +45,9 @@ Add the following content to the configuration file:
           forward-delay: 0
 ```
 
-save the file /etc/netplan/01-bridge.yaml 
+Save the file /etc/netplan/01-bridge.yaml 
+Disable the other yaml files in the /etc/netplan directory by adding .bak (for backup) to the end of the file name (after .yaml). Netplan will then not recognize the files as configuration files.
+
+# Creating a profile for an Incus-VM
+
 
