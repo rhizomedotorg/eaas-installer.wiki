@@ -217,14 +217,14 @@ domain=10.44.43.142 setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installe
 ```
 After installation, leave the container, for instance with ctl. d
 
-# Access the VM from the Web browser of a computer in the local network
+# Access EaaS from the Web browser of a computer in the local network
 
 Open the web browser on the host computer or any other computer in the same local network and enter the IP-address of the VM in the URL-field.
 If you installed the password gateway keycloak, set up user credentials by visiting `http://localhost/auth` if you did not specify the domain variable, or `http://<yourdomain>/auth` if you specified a domain. The initial login: user `superadmin`, password `superadmin`.
 
 You can change the password for the "regular" user `admin`, and most importantly, for `superadmin` here.
 
-# Access the VM from the Web browser of any computer (outside the local network)
+# Access EaaS from the Web browser of any computer (outside the local network)
 If you want to access the eaas-lan VM from outside the local network, you have to create a VPN. You can do this by installing tailscale.
 In addition, on the client computer (the computer with the web browser), open-ssh with SOCKS proxy has to be used.
 
