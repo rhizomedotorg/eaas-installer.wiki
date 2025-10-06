@@ -230,13 +230,14 @@ In addition, on the client computer (the computer with the web browser), open-ss
 
 1. Install Tailscale on the host computer (Linux) of the eaas-lan VM. Follow these [installation instructions](https://tailscale.com/kb/1031/install-linux) depending on the Linux OS you use for the host.
 2. Install Tailscale on the access computer you want to access the eaas-lan VM from. For example, [install Tailscale on a MacBook](https://tailscale.com/kb/1016/install-mac).
-3. Make sure Tailscale is switched on on both computers. On Linux computer check with `tailscale status`. On the MacBook, switch Tailscale on in the toolbar on the top right corner. Both devices have now a Tailscale-IP-address. The IP-address of the Linux host computer can be checked as follows:
+3. If not already installed on both computers: Install open-ssh on Linux host and client (for instance Macbook).
+4. Make sure Tailscale is switched on on both computers. On Linux computer check with `tailscale status`. On the MacBook, switch Tailscale on in the toolbar on the top right corner. Both devices have now a Tailscale-IP-address. The IP-address of the Linux host computer can be checked as follows:
 ```bash
 tailscale ip -4
 ```
 --> Output: Tailscale-IP-address of host computer
 
-4. Create a SOCKS-Proxy on the MacBook
+5. Create a SOCKS-Proxy on the MacBook
 ```bash
 ssh -D 1080 username@"Tailscale-IP-address of host computer"
 ```
@@ -244,3 +245,8 @@ ssh -D 1080 username@"Tailscale-IP-address of host computer"
 1080 is the local port for a SOCKS proxy.    
 username is the user name you use to login in your host computer of the VM.    
 
+5. Configure the Web browser on your client machine. For instance on Firefox: Go to Settings --> Network Settings--> Use system proxy settings. It will then use the settings of your MacOS.
+6. Go to the settings of the MacOS and search for "proxies". Switch on SOCKS-Proxy. Server is: 127.0.0.1, Port is 1080.
+
+
+Note: If the SOCKS-Proxy is activated, you can access the EaaS through the internet. However, you will not be able to access other websites. If you want to access other websites from the client computer (MacBook), you have to switch off the SOCKS-Proxy in the MacOS Settings.
