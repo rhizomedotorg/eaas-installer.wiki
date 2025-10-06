@@ -225,13 +225,13 @@ If you installed the password gateway keycloak, set up user credentials by visit
 You can change the password for the "regular" user `admin`, and most importantly, for `superadmin` here.
 
 # Access EaaS from the Web browser of any computer (outside the local network)
-If you want to access the eaas-lan VM from outside the local network, you have to create a VPN. You can do this by installing Tailscale.
-In addition, open-ssh with SOCKS proxy has to be used on the client computer (the access computer with the web browser).
+If you want to access the eaas-lan VM from outside the local network, you have to create a VPN. You can do this by installing **Tailscale**.
+In addition, **open-ssh** with **SOCKS proxy** has to be used on the client computer (the access computer with the web browser).
 
 1. Install Tailscale on the host computer (Linux) of the eaas-lan VM. Follow these [installation instructions](https://tailscale.com/kb/1031/install-linux) depending on the Linux OS you use for the host.
 2. Install Tailscale on the access computer you want to access the eaas-lan VM from. For example, [install Tailscale on a MacBook](https://tailscale.com/kb/1016/install-mac).
 3. If not already installed on both computers: Install open-ssh on Linux host and client (for instance Macbook) and configure it.
-4. Configure the Web browser on your client machine. For instance on Firefox: Go to Settings --> Network Settings--> Use system proxy settings. It will then use the settings of your MacOS.
+4. Configure the Web browser on your client machine. For instance on Firefox: Go to Settings --> Network Settings --> Configure Proxy Access to the Internet --> **Use system proxy settings**. It will then use the settings of your MacOS.
 5. Make sure Tailscale is switched on on both computers. On Linux computer check with `tailscale status`. On the MacBook, switch Tailscale on in the toolbar on the top right corner. Both devices have now a Tailscale-IP-address. The IP-address of the Linux host computer can be checked as follows:
 ```bash
 tailscale ip -4
