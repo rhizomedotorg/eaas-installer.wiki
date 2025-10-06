@@ -249,4 +249,4 @@ username is the user name you use to login in your host computer of the VM.
 6. Go to the settings of the MacOS and search for "proxies". Switch on SOCKS-Proxy. Server is: 127.0.0.1, Port is 1080.
 
 
-Note: If the SOCKS-Proxy is activated, you can access the EaaS through the internet. However, you will not be able to access other websites. If you want to access other websites from the client computer (MacBook), you have to switch off the SOCKS-Proxy in the MacOS Settings.
+**Note: If the SOCKS-Proxy is activated, you can access the EaaS through the internet. However, you will not be able to access other websites. If you want to access other websites from the client computer (MacBook), you have to switch off the SOCKS-Proxy in the MacOS Settings.**
