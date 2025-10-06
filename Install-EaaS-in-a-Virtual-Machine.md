@@ -48,6 +48,45 @@ Add the following content to the configuration file:
 Save the file /etc/netplan/01-bridge.yaml 
 Disable the other yaml files in the /etc/netplan directory by adding .bak (for backup) to the end of the file name (after .yaml). Netplan will then not recognize the files as configuration files.
 
-# Creating a profile for an Incus-VM
+# Creating a profile for an Incus-VM that is accessible from the local network
 
+This profile - we call it eaas-lan - requires that the network bridge br0 is configured. A VM based on this profile will be accessible from the local network.
+
+To create the profile eaas-lan type:
+```shell
+incus profile create eaas-lan
+```
+To edit the eaas-lan profile type:
+```shell
+incus profile edit eaas-lan
+```
+Ad the following lines to the profile:
+```shell
+config:
+  boot.autostart: "false"
+  limits.cpu: "4"
+  limits.memory: 32GB
+  security.secureboot: "false"
+description: EAAS VM Profile - 4 CPU, 32GB RAM, 300GB Storage, Web-accessible
+devices:
+  eth0:
+    name: eth0
+    nictype: bridged
+    parent: br0
+    type: nic
+  root:
+    boot.priority: "10"
+    path: /
+    pool: default
+    size: 300GB
+    type: disk
+name: eaas-lan
+used_by:
+- /1.0/instances/eaas-lan
+```
+To test the profile type:
+```shell
+incus profile list
+incus profile show eaas-lan
+```
 
