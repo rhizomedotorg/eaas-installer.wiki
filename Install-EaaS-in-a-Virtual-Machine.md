@@ -211,9 +211,9 @@ Enter the container with:
 ```bash
 incus exec eaas-lan bash
 ```
-Then type and replace the IP-address with the IP-address of your VM before you run the command.:
+Then type and replace the IP-of-VM with the IP-address of your VM before you run the command.:
 ```bash
-domain=12.44.47.142 setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
+domain=IP-of-VM setup_keycloak=1 LC_ALL=C.UTF-8 show_summary=1 eaas-installer/scripts/install-test-server.py
 ```
 After installation, leave the container, for instance with ctl. d
 
