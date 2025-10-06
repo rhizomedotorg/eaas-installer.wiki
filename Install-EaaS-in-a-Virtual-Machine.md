@@ -245,13 +245,13 @@ ssh -D 1080 username@"Tailscale-IP-address of host computer"
 1080 is the local port for a SOCKS proxy.    
 username is the user name you use to login in your host computer of the VM.    
 
-5. Configure the Web browser on your client machine. For instance on Firefox: Go to Settings --> Network Settings--> Use system proxy settings. It will then use the settings of your MacOS.
-6. Go to the settings of the MacOS and search for "proxies". Switch on SOCKS-Proxy. Server is: 127.0.0.1, Port is 1080.
+6. Configure the Web browser on your client machine. For instance on Firefox: Go to Settings --> Network Settings--> Use system proxy settings. It will then use the settings of your MacOS.
+7. Go to the settings of the MacOS and search for "proxies". Switch on SOCKS-Proxy. Server is: 127.0.0.1, Port is 1080.
 
 
 **Note: If the SOCKS-Proxy is activated, you can access the EaaS through the internet. However, you will not be able to access other websites. If you want to access other websites from the client computer (MacBook), you have to switch off the SOCKS-Proxy in the MacOS Settings.**
 
-7. Deactivate SOCKS-Proxy: in the ssh-terminal, type: 
+8. Deactivate SOCKS-Proxy: in the ssh-terminal, type: 
 ```bash
 exit
 ```
