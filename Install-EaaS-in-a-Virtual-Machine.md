@@ -25,18 +25,18 @@ Create a configuration file:
 
 Add the following content to the configuration file:
   
-network: 
-  version: 2 
-  renderer: networkd 
-ethernets: 
-  eno1: 
-    dhcp4: no 
-    dhcp6: no 
-  bridges: 
-    br0: 
-      interfaces: [eno1] 
-      dhcp4: yes 
-      dhcp6: yes 
-      parameters: 
-        stp: false 
-        forward-delay: 0
+  network: 
+    version: 2 
+    renderer: networkd 
+  ethernets: 
+    eno1: 
+      dhcp4: no 
+      dhcp6: no 
+    bridges: 
+      br0: 
+        interfaces: [eno1] 
+        dhcp4: yes 
+        dhcp6: yes 
+        parameters: 
+          stp: false 
+          forward-delay: 0
