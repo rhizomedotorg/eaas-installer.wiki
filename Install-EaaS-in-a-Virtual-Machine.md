@@ -151,10 +151,38 @@ To be able to install something on the "eaas-lan" VM, you have to enter it:
 ```shell
 incus exec eaas-lan bash
 ```
-You are within the container, and you are root (user root).
+Now you are within the container, and you are root (user root).
 
 
 Now we follow the basic EaaS installation instructions (Step:[installation preparation](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS#installation-preparation)):
 
+Install git:
+```shell
+sudo apt install git
+```
 
-
+If you are not root, type:
+```shell
+sudo -i
+```
+Switch ot the system's root direcotry and clone the installer git repository:
+```shell
+cd /
+git clone --recursive https://github.com/rhizomedotorg/eaas-installer
+```
+As you are on Ubuntu 24.04, you need to edit the `/eaas-installer/eaas/ansible/roles/eaas-docker/tasks/main.yaml`:
+   ```bash
+   nano /eaas-installer/eaas/ansible/roles/eaas-docker/tasks/main.yaml
+   ```
+   Remove the final list item (you can press `Ctrl`+`K` in nano to delete lines):
+   ```yaml
+   - name: install python bindings
+     become: yes
+     when: "unsupported_os is undefined"
+     pip:
+       name:
+       - requests<2.29
+       - urllib3<2
+       - docker
+       state: present
+   ```
