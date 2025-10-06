@@ -46,7 +46,8 @@ Add the following content to the configuration file:
 ```
 
 Save the file /etc/netplan/01-bridge.yaml 
-Disable the other yaml files in the /etc/netplan directory by adding .bak (for backup) to the end of the file name (after .yaml). Netplan will then not recognize the files as configuration files.
+
+Disable the other yaml files in the /etc/netplan directory by adding .bak (for backup) to the end of the file name (after *.yaml). Netplan will then not recognize the files as configuration files.
 
 # Creating a profile for an Incus-VM that is accessible from the local network
 
