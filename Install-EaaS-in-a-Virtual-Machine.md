@@ -251,7 +251,7 @@ username is the user name you use to login in your host computer of the VM.
 
 **Note: If the SOCKS-Proxy is activated, you can access the EaaS through the internet. However, you will not be able to access other websites. If you want to access other websites from the client computer (MacBook), you have to switch off the SOCKS-Proxy in the MacOS Settings.**
 
-7. Deactivate SOCKS-Proxy: in the ssh-termina, type: 
+7. Deactivate SOCKS-Proxy: in the ssh-terminal, type: 
 ```bash
 exit
 ```
