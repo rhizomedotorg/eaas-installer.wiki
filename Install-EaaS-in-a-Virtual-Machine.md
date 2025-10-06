@@ -224,4 +224,12 @@ If you installed the password gateway keycloak, set up user credentials by visit
 
 You can change the password for the "regular" user `admin`, and most importantly, for `superadmin` here.
 
-The VM is also accessible from other computers in the same local network in the same way described above. If you want it to be accessible from outside of the local network, you have to create a VPN. You can do this by installing tailscale.
+# Access the VM from the Web browser of any computer (outside the local network)
+If you want to access the eaas-lan VM from outside the local network, you have to create a VPN. You can do this by installing tailscale.
+In addition, on the client computer (the computer with the web browser), open-ssh with SOCKS proxy has to be used.
+
+--> Install tailscale on the host computer of the eaas-lan VM.
+--> Install tailscale on the access computer you want to access the eaas-lan VM from. For example from a MacBook.
+
+
+
