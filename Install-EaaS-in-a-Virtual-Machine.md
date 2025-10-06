@@ -51,7 +51,7 @@ Disable the other yaml files in the /etc/netplan directory by adding .bak (for b
 
 # Creating a profile for an Incus-VM that is accessible from the local network
 
-This profile - we call it eaas-lan - requires that the network bridge br0 is configured. A VM based on this profile will be accessible from the local network.
+This profile - we call it eaas-lan - requires that the network bridge br0 is configured (see [Network configurations](https://github.com/rhizomedotorg/eaas-installer/wiki/Install-EaaS-in-a-Virtual-Machine#network-configuration)). A VM based on this profile will be accessible from the local network.
 
 To create the profile eaas-lan type:
 ```shell
