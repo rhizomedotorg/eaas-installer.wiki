@@ -165,3 +165,6 @@ You can change the password for the "regular" user `admin`, and most importantly
 
 Visit https://beta.emulation-archive.org/ for a list of available emulators. Every emulator lists an **EaaS emulator image (for "Import Emulator")**, in the form of a container registry address, for instance `registry.gitlab.com/emulation-as-a-service/emulators/fs-uae-eaas`. This string can be used to install an emulator in the EaaS deployment.
 
+### Renew TLS certificate
+
+`sudo systemctl stop eaas; sudo /root/.acme.sh/acme.sh --cron -f; sudo /eaas-installer/scripts/deploy.sh`
